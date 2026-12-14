@@ -1,0 +1,107 @@
+(2000, 5)
+missing values:
+timestamp       0
+load           12
+temperature    15
+vibration       3
+is_anomaly      0
+dtype: int64
+train: rows 0-1199, 2026-01-01 00:00:00 -> 2026-01-09 07:50:00
+test:  rows 1200-1999, 2026-01-09 08:00:00 -> 2026-01-14 21:10:00
+regime
+high    912
+mid     588
+low     500
+Name: count, dtype: int64
+correlation with load (train):
+load           1.000
+temperature    0.925
+vibration      0.967
+Name: load, dtype: float64
+temperature error by span: {1: 1.588, 3: 1.464, 6: 1.447, 12: 1.382, 24: 1.385, 36: 1.497}
+chosen span: 12
+temperature: coef=[-7.019 34.385], intercept=46.43, train MAD=1.382
+vibration: coef=[3.047], intercept=0.79, train MAD=0.158
+thresholds: {'A_rolling_robust_z': 9.247, 'B_load_residual': 2.92, 'C_isolation_forest': 0.638}
+autocorrelation of train residuals: 0.62 0.52
+CUSUM options on train (budget = 3 alarms):
+      k   h  train_alarms  approx_delay
+0   0.5   4            21           4.0
+1   0.5   5            21           5.0
+2   0.5   6            19           6.0
+3   0.5   8            13           8.0
+4   0.5  10            10          10.0
+5   0.5  12             5          12.0
+6   1.0   4             6           8.0
+7   1.0   5             5          10.0
+8   1.0   6             3          12.0
+9   1.0   8             3          16.0
+10  1.0  10             2          20.0
+11  1.0  12             2          24.0
+chosen: k = 1.0, h = 6.0
+
+TEST results (rows 1200-1999):
+                      point_precision point_recall events_detected delay_rows_per_detected_event alert_events false_alert_events false_alerts_per_1000_rows
+A_rolling_robust_z                0.4     0.010204             1/4                           [1]            2                  1                       1.25
+B_load_residual              0.974026     0.765306             4/4                 [1, 37, 1, 0]            4                  0                        0.0
+C_isolation_forest                NaN          0.0             0/4                            []            0                  0                        0.0
+D_residual_plus_cusum        0.879397     0.892857             4/4                 [1, 19, 1, 0]            4                  0                        0.0
+real anomaly events in test: [(1260, 1262), (1420, 1559), (1690, 1692), (1750, 1799)]
+A_rolling_robust_z false alerts: [(1562, 1563)]
+B_load_residual false alerts: []
+C_isolation_forest false alerts: []
+    quantile              method events  false_alerts_per_1000
+0      0.950  A_rolling_robust_z    3/4                    1.2
+1      0.950     B_load_residual    4/4                    1.2
+2      0.950  C_isolation_forest    4/4                    1.2
+3      0.980  A_rolling_robust_z    2/4                    1.2
+4      0.980     B_load_residual    4/4                    0.0
+5      0.980  C_isolation_forest    1/4                    1.2
+6      0.990  A_rolling_robust_z    1/4                    1.2
+7      0.990     B_load_residual    4/4                    0.0
+8      0.990  C_isolation_forest    0/4                    0.0
+9      0.995  A_rolling_robust_z    1/4                    0.0
+10     0.995     B_load_residual    4/4                    0.0
+11     0.995  C_isolation_forest    0/4                    0.0
+12     0.999  A_rolling_robust_z    0/4                    0.0
+13     0.999     B_load_residual    2/4                    0.0
+14     0.999  C_isolation_forest    0/4                    0.0
+
+A_rolling_robust_z: false alert at rows 1562-1563
+      load  temperature  vibration  is_anomaly  score_zscore  score_residual  residual_z_temperature  residual_z_vibration
+1559  0.80        75.07       4.72           1          0.50            9.53                    4.31                  9.53
+1560  0.84        68.46       3.37           0          8.41            0.34                   -0.34                  0.14
+1561  0.84        68.47       3.20           0          9.37            0.84                   -0.39                 -0.84
+1562  0.85        68.18       3.10           0          9.99            1.76                   -0.61                 -1.76
+1563  0.84        67.86       3.30           0          8.54            0.93                   -0.93                 -0.35
+1564  0.81        67.37       3.23           0          8.98            1.38                   -1.38                 -0.13
+1565  0.82        66.35       3.12           0          9.00            2.03                   -2.03                 -1.00
+1566  0.85        68.09       3.28           0          7.36            0.69                   -0.69                 -0.60
+
+start of the slow drift (late detection):
+      load  temperature  vibration  is_anomaly  score_zscore  score_residual  residual_z_temperature  residual_z_vibration
+1418  0.86        69.83       3.41           0          0.33            0.16                    0.16                  0.05
+1419  0.86        69.03       3.55           0          0.87            0.85                   -0.46                  0.85
+1420  0.84        67.17       3.04           1          1.53            1.90                   -1.87                 -1.90
+1421  0.83        69.39       3.20           1          0.60            0.63                   -0.25                 -0.63
+1422  0.83        68.07       3.07           1          1.13            1.55                   -1.12                 -1.55
+1423  0.81        68.37       3.26           1          0.69            0.88                   -0.88                 -0.03
+1424  0.86        67.45       3.22           1          1.12            1.38                   -1.38                 -1.18
+1425  0.86        68.91       3.26           1          0.30            0.87                   -0.40                 -0.87
+1426  0.85        68.13       3.27           1          0.68            1.02                   -1.02                 -0.67
+1427  0.79        68.62       3.15           1          0.74            0.76                   -0.76                 -0.25
+1428  0.83        68.42       3.38           1          0.51            0.66                   -0.66                  0.31
+1429  0.90        70.36       3.64           1          1.75            0.82                    0.82                  0.78
+1430  0.85        70.55       3.48           1          0.66            0.72                    0.72                  0.56
+1431  0.88        69.34       3.46           1          0.54            0.16                   -0.16                 -0.07
+1432  0.84        69.46       3.58           1          1.23            1.49                   -0.23                  1.49
+
+Explained alerts (method D):
+[TRAIN] 02 Jan 16:10 -> 02 Jan 16:30 (30 min) | short spike, first raised by point detector | vibration: 4.4 mm/s vs 2.6 expected at load 0.60 (mid regime) = +11.1 sigma at 02 Jan 16:10 | temperature: max 3.5 sigma
+[TRAIN] 06 Jan 06:40 -> 06 Jan 08:00 (90 min) | short spike, first raised by CUSUM | vibration: 6.0 mm/s vs 3.8 expected at load 1.00 (high regime) = +13.9 sigma at 06 Jan 06:40 | temperature: max 2.8 sigma
+[TRAIN] 06 Jan 15:10 -> 06 Jan 18:40 (220 min) | sustained deviation, first raised by CUSUM | temperature: 58.1 °C vs 54.0 expected at load 0.24 (low regime) = +3.0 sigma at 06 Jan 16:00 | vibration: max 2.0 sigma | note: some readings imputed
+[TRAIN] 08 Jan 07:10 -> 08 Jan 07:20 (20 min) | short spike, first raised by point detector | temperature: 80.3 °C vs 66.1 expected at load 0.75 (high regime) = +10.2 sigma at 08 Jan 07:10 | vibration: max 0.8 sigma | note: some readings imputed
+[TEST] 09 Jan 18:10 -> 09 Jan 19:00 (60 min) | short spike, first raised by point detector | vibration: 5.5 mm/s vs 3.3 expected at load 0.82 (high regime) = +13.8 sigma at 09 Jan 18:20 | temperature: max 1.8 sigma
+[TEST] 10 Jan 23:50 -> 11 Jan 20:20 (1240 min) | sustained deviation, first raised by CUSUM | vibration: 5.2 mm/s vs 3.3 expected at load 0.83 (high regime) = +11.7 sigma at 11 Jan 18:30 | temperature: max 5.6 sigma | note: some readings imputed
+[TEST] 12 Jan 17:50 -> 12 Jan 18:50 (70 min) | short spike, first raised by point detector | vibration: 5.1 mm/s vs 2.6 expected at load 0.58 (mid regime) = +16.1 sigma at 12 Jan 18:00 | temperature: max 1.5 sigma
+[TEST] 13 Jan 03:40 -> 13 Jan 13:50 (620 min) | sustained deviation, first raised by point detector | vibration: 3.7 mm/s vs 2.0 expected at load 0.40 (low regime) = +11.1 sigma at 13 Jan 06:00 | temperature: max 2.1 sigma | note: some readings imputed
