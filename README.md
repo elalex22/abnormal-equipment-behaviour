@@ -1,5 +1,7 @@
 # Detecting abnormal equipment behaviour – prototype
 
+Data provided for a take-home exercise.
+
 ```bash
 pip install -r requirements.txt   # Python 3.13, pinned versions
 python anomaly_detection.py        # prints all numbers, writes figures/ and alerts_explained.csv (seed = 42)
